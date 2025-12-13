@@ -5,6 +5,9 @@ import '../widgets/category_card.dart';
 import 'meals_screen.dart';
 import 'meal_detail_screen.dart';
 
+
+import 'favorites_screen.dart';
+
 class HomeScreen extends StatefulWidget {
   const HomeScreen({Key? key}) : super(key: key);
 
@@ -81,6 +84,18 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: const Text('Recipe Categories'),
         actions: [
+          // Keep Favorites navigation logic, but keep the “good style” order
+          // (shuffle visible; favorites optional based on your preference).
+          IconButton(
+            icon: const Icon(Icons.favorite),
+            tooltip: 'Favorites',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const FavoritesScreen()),
+              );
+            },
+          ),
           IconButton(
             icon: const Icon(Icons.shuffle),
             tooltip: 'Random Recipe',
@@ -92,22 +107,26 @@ class _HomeScreenState extends State<HomeScreen> {
         children: [
           Padding(
             padding: const EdgeInsets.all(16.0),
-            child:TextField(
+            child: TextField(
               style: const TextStyle(color: Colors.white),
               decoration: InputDecoration(
                 filled: true,
                 fillColor: Colors.grey[900],
-                prefixIcon: const Icon(Icons.search, color: Colors.greenAccent),
+                prefixIcon:
+                const Icon(Icons.search, color: Colors.greenAccent),
                 hintText: 'Search categories...',
                 hintStyle: const TextStyle(color: Colors.greenAccent),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(16),
                   borderSide: BorderSide.none,
                 ),
-                contentPadding: const EdgeInsets.symmetric(vertical: 14, horizontal: 18),
+                contentPadding: const EdgeInsets.symmetric(
+                  vertical: 14,
+                  horizontal: 18,
+                ),
               ),
               cursorColor: Colors.greenAccent,
-              onChanged: _filterCategories// your search callback
+              onChanged: _filterCategories,
             ),
           ),
           Expanded(
@@ -148,3 +167,4 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 }
+

@@ -1,15 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
+
+import 'firebase_options.dart';
 import 'screens/home_screen.dart';
+import 'services/notification_service.dart';
 
 final darkTheme = ThemeData(
   brightness: Brightness.dark,
   scaffoldBackgroundColor: const Color(0xFF181A1B),
-  colorScheme: ColorScheme.dark(
-    primary: Colors.greenAccent[400]!,
-    secondary: Colors.green[700]!,
-    tertiary: Colors.green[200],
-    background: const Color(0xFF181A1B),
-    surface: const Color(0xFF222426),
+  colorScheme: const ColorScheme.dark(
+    primary: Colors.greenAccent,
+    secondary: Colors.green,
+    tertiary: Colors.greenAccent,
+    background: Color(0xFF181A1B),
+    surface: Color(0xFF222426),
   ),
   appBarTheme: const AppBarTheme(
     backgroundColor: Color(0xFF222426),
@@ -18,7 +22,7 @@ final darkTheme = ThemeData(
     centerTitle: true,
   ),
   cardTheme: CardThemeData(
-    color: Color(0xFF222426),
+    color: const Color(0xFF222426),
     elevation: 4,
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(16),
@@ -26,14 +30,14 @@ final darkTheme = ThemeData(
   ),
   inputDecorationTheme: InputDecorationTheme(
     filled: true,
-    fillColor: Colors.greenAccent[100]!.withOpacity(0.08),
+    fillColor: Colors.greenAccent.withOpacity(0.08),
     border: OutlineInputBorder(
       borderRadius: BorderRadius.circular(12),
       borderSide: BorderSide.none,
     ),
     focusedBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(12),
-      borderSide: BorderSide(
+      borderSide: const BorderSide(
         color: Colors.greenAccent,
         width: 2,
       ),
@@ -41,7 +45,7 @@ final darkTheme = ThemeData(
   ),
   elevatedButtonTheme: ElevatedButtonThemeData(
     style: ElevatedButton.styleFrom(
-      backgroundColor: Colors.greenAccent[400],
+      backgroundColor: Colors.greenAccent,
       foregroundColor: Colors.black,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
@@ -51,12 +55,31 @@ final darkTheme = ThemeData(
   ),
 );
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  // Initialize Firebase exactly once (do NOT initialize again anywhere else).
+  // If some other code already initialized it, reuse the existing instance. [web:247]
+  try {
+    if (Firebase.apps.isEmpty) {
+      await Firebase.initializeApp(
+        options: DefaultFirebaseOptions.currentPlatform,
+      );
+    } else {
+      Firebase.app();
+    }
+  } on FirebaseException catch (e) {
+    // If it’s already initialized, ignore. Anything else should still crash so you can see it.
+    if (e.code != 'duplicate-app') rethrow;
+  } // [web:247]
+
+  await NotificationService.initialize(); // must run after Firebase init [web:122]
+
   runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({Key? key}) : super(key: key);
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
