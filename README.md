@@ -1,16 +1,82 @@
-# mis_labs2
+# Recipe App (Flutter)
 
-A new Flutter project.
+A Flutter mobile application for browsing and exploring recipes using the public API from TheMealDB.  
+The app allows users to view meal categories, browse meals by category, search for recipes, view detailed recipe information, and discover a random recipe of the day.
 
-## Getting Started
+API used: https://www.themealdb.com/api.php
 
-This project is a starting point for a Flutter application.
+---
 
-A few resources to get you started if this is your first Flutter project:
+## Features
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+### Category List (Home Screen)
+- Display a list of meal categories in a card-based layout  
+- Each category card includes:
+  - Category name
+  - Category image
+  - Short description
+- Search functionality for filtering categories  
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Endpoint used:  
+https://www.themealdb.com/api/json/v1/1/categories.php
+
+---
+
+### Meals by Category
+- Navigate to a new screen when a category is selected  
+- Display all meals from the selected category  
+- Grid layout showing meal image and name  
+- Search meals within the selected category  
+
+Endpoints used:  
+https://www.themealdb.com/api/json/v1/1/filter.php?c={category}  
+https://www.themealdb.com/api/json/v1/1/search.php?s={query}
+
+---
+
+### Recipe Details
+- Open a detailed screen when a meal is selected  
+- Display the following information:
+  - Meal image
+  - Meal name
+  - Cooking instructions
+  - Ingredients list
+  - YouTube video link (if available)
+
+Endpoint used:  
+https://www.themealdb.com/api/json/v1/1/lookup.php?i={id}
+
+---
+
+### Random Recipe of the Day
+- Button in the AppBar to load a random recipe  
+- Display the full recipe with all available details  
+
+Endpoint used:  
+https://www.themealdb.com/api/json/v1/1/random.php
+
+---
+
+## Technologies Used
+
+- Flutter (Dart)
+- REST API (TheMealDB)
+- Material Design
+
+---
+
+## Screenshots
+
+### Category List Screen
+![Categories Screen](Mis_1.png)
+
+### Meals by Category
+![Meals Grid Screen](Mis_2.png)
+
+### Recipe Details
+![Recipe Details Screen](Mis_3.png)
+
+
+---
+
+
